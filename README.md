@@ -1,4 +1,4 @@
-# LaLiga Status – Cloudflare Worker
+# :soccer: LaLiga Status – Cloudflare Worker
 
 Worker de Cloudflare que vigila listas públicas de IPs bloqueadas por operadores españoles y publica en este repositorio un estado simple (`blocked` / `unblocked`) en dos archivos:
 
