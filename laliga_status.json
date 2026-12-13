@@ -4,9 +4,9 @@
   "isBlocked": true,
   "state": "blocked",
   "observedState": "blocked",
-  "cloudflareBlockedIps": 98,
+  "cloudflareBlockedIps": 106,
   "widelyBlockedIps": 84,
-  "feedLastUpdate": "2026-12-13T13:28:35.000Z",
+  "feedLastUpdate": "2026-12-13T13:30:42.000Z",
   "pendingState": null,
   "pendingCount": 0
 }
