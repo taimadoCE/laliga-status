@@ -1,0 +1,15 @@
+name = "laliga-status"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+GH_OWNER = "tu-usuario"
+GH_REPO = "tu-repositorio"
+# GH_BRANCH = "main"
+CLOUDFLARE_IP_THRESHOLD = "5"
+MIN_OPERATORS = "2"
+CONSECUTIVE_READS = "3"
