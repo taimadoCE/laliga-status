@@ -113,8 +113,38 @@ CONSECUTIVE_READS = "3"
 ### Requisitos
 
 - Cuenta de Cloudflare (el plan gratuito es suficiente).
-- Node.js instalado.
+- **Node.js 22 o superior** (incluye `npm` y `npx`). Wrangler da soporte a las versiones Current, Active y Maintenance de Node.js, y las versiones recientes exigen al menos Node.js 22 porque Node.js 20 llegó al final de su vida útil. Comprueba tu versión con `node -v`.
 - Este repositorio creado en GitHub con al menos un commit.
+
+
+### Configuración de Node.js
+
+1. Instala Node.js desde [nodejs.org](https://nodejs.org/) (se recomienda una versión LTS) o usa un gestor de versiones como `nvm` o `fnm`.
+2. Comprueba la instalación:
+   ```bash
+   node -v
+   npm -v
+   ```
+3. Opcional pero recomendable: fija la versión de Node.js del proyecto para que todos (y cualquier CI) usen la misma. Crea un archivo `.nvmrc` con el contenido `22` y añade esto a `package.json`:
+   ```json
+   "engines": { "node": ">=22" }
+   ```
+4. Instala las dependencias del proyecto (la plantilla añade Wrangler como dependencia de desarrollo):
+   ```bash
+   npm install
+   ```
+5. Scripts útiles en `package.json`:
+   ```json
+   "scripts": {
+     "dev": "wrangler dev --test-scheduled",
+     "deploy": "wrangler deploy"
+   }
+   ```
+   Después ejecuta `npm run dev` o `npm run deploy`.
+
+El Worker en sí no se ejecuta en Node.js: corre en el runtime `workerd` de Cloudflare. Node.js solo hace falta en tu equipo para usar Wrangler (pruebas locales y despliegue).
+
+Comprueba también que `.gitignore` incluya `node_modules/`, `.dev.vars` y `.wrangler/`, para no subir dependencias, secretos locales ni caché de compilación.
 
 ### Pasos
 
