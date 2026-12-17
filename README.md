@@ -2,11 +2,52 @@
 
 Worker de Cloudflare que monitoriza listas públicas de direcciones IP bloqueadas por operadores españoles y determina si existe un bloqueo generalizado de IP de Cloudflare.
 
+## Origen de los bloqueos
+
+Los bloqueos de IP que se aplican en redes de operadores españoles durante los partidos de LaLiga no los ejecuta LaLiga, sino los propios operadores, en cumplimiento de una resolución judicial.
+
+**Sentencia nº 310/2024, de 18 de diciembre de 2024 (ROJ SJM B 309/2024)**, del Juzgado de lo Mercantil nº 6 de Barcelona, en el procedimiento promovido por LaLiga y Telefónica Audiovisual Digital (TAD).
+
+1. **Mecanismo dinámico.** LaLiga y TAD pueden comunicar a los operadores nuevas direcciones IP que sustituyan a las identificadas inicialmente. Los operadores demandados las ejecutan durante los partidos.
+2. **Operadores demandados.** Figuran Movistar, MásOrange (fusión de Orange y MásMóvil), Vodafone y DIGI. Que una marca figure en la sentencia no implica que aplique el bloqueo igual en todas sus redes ni en todo momento.
+3. **Allanamiento.** Las demandadas se allanaron íntegramente a la demanda, por lo que el juzgado resolvió sin más trámites y no hubo debate técnico contradictorio. Los proveedores de infraestructura cuyas IP compartidas podían verse afectadas no fueron parte.
+4. **Fundamento técnico.** La demanda sostuvo, con informes aportados por LaLiga y TAD, que el cifrado del nombre del servidor (ECH) reducía la eficacia de los bloqueos por dominio. Esos informes no fueron contradichos en el procedimiento originario.
+5. **Objeto del bloqueo.** El bloqueo recae sobre direcciones IP, no sobre dominios.
+
+### Por qué afecta a webs legítimas
+
+Las redes CDN, como Cloudflare, sirven a miles de clientes desde las mismas direcciones IP, porque las IPv4 son limitadas. Cuando se bloquea una dirección compartida con una emisión no autorizada, los servicios legítimos que la usan pueden perder accesibilidad, total o parcial, desde las redes afectadas. Compartir una dirección IP no convierte a una web en una emisora de fútbol.
+
+### Recursos y contexto posterior
+
+- **Marzo de 2025.** El juzgado desestimó las nulidades de actuaciones planteadas por Cloudflare y RootedCON, sin apreciar perjuicio acreditado en ese incidente.
+- **Amparo.** Según LaLiga, que cita a RootedCON, el Tribunal Constitucional inadmitió el recurso de amparo el 3 de diciembre de 2026 [24].
+- **Mayo de 2026.** El Juzgado de lo Mercantil de Córdoba rechazó imponer multas a NordVPN por no aplicar las listas de LaLiga. Según NordVPN es una decisión preliminar y el procedimiento de fondo sigue abierto.
+- **Precedente de 2023 (PowVideo).** Cuando varios operadores se opusieron al bloqueo por IP por riesgo de sobrebloqueo, el juzgado limitó el bloqueo de direcciones a servidores dedicados en exclusiva a la plataforma y usó el DNS para el resto.
+
+### Transparencia
+
+No existe un listado oficial y público de las IP bloqueadas en cada jornada. Tampoco hay un registro de quién decide cada inclusión ni un aviso a los servicios afectados. Cada operador lo implementa a su manera. Este proyecto solo refleja observaciones sobre listas públicas y no constituye un listado oficial de órdenes de bloqueo.
+
+## Funcionamiento
+
 El sistema publica el estado en este repositorio mediante dos archivos:
 
 - `laliga_status.json`: estado completo con información de diagnóstico.
-- `laliga_status.txt`: estado simplificado en texto plano (`blocked` / `unblocked`)
-Además, mantiene sincronizadas las seis listas TXT originales utilizadas como fuentes de datos.
+- `laliga_status.txt`: estado simplificado en texto plano (`blocked` / `unblocked`).
+
+Además, mantiene sincronizadas las seis listas TXT originales utilizadas como fuentes de datos, que publica [hayahora.futbol](https://hayahora.futbol/#sobre-los-bloqueos):
+
+| Operador observado | Listado |
+|--|--|
+| Al menos uno de los operadores observados | `blocked-any.txt` |
+| Movistar | `blocked-movistar.txt` |
+| DIGI | `blocked-digi.txt` |
+| Vodafone | `blocked-vodafone.txt` |
+| Orange | `blocked-orange.txt` |
+| MásMóvil | `blocked-masmovil.txt` |
+
+Estos datos reflejan mediciones realizadas desde conexiones domésticas. Dependen de la red, del momento y de las direcciones observadas, y pueden contener errores u omisiones.
 
 ## Índice
 
