@@ -5,7 +5,7 @@ Worker de Cloudflare que monitoriza listas públicas de direcciones IP bloqueada
 El sistema publica el estado en este repositorio mediante dos archivos:
 
 - `laliga_status.json`: estado completo con información de diagnóstico.
-- `laliga_status.txt`: estado simplificado en texto plano (`blocked` / `unblocked`).
+- `laliga_status.txt`: estado simplificado en texto plano (`blocked` / `unblocked`)
 
 Además, mantiene sincronizadas las seis listas TXT originales utilizadas como fuentes de datos.
 
