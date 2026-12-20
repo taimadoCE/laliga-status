@@ -6,7 +6,7 @@
   "observedState": "unblocked",
   "cloudflareBlockedIps": 394,
   "widelyBlockedIps": 0,
-  "feedLastUpdate": "2026-12-20T22:28:59.000Z",
+  "feedLastUpdate": "2026-12-20T22:29:32.000Z",
   "pendingState": "unblocked",
-  "pendingCount": 1
+  "pendingCount": 2
 }
