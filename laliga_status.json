@@ -3,10 +3,10 @@
   "lastChangeEpoch": 1797779052,
   "isBlocked": true,
   "state": "blocked",
-  "observedState": "blocked",
+  "observedState": "unblocked",
   "cloudflareBlockedIps": 394,
-  "widelyBlockedIps": 6,
-  "feedLastUpdate": "2026-12-20T22:27:55.000Z",
-  "pendingState": null,
-  "pendingCount": 0
+  "widelyBlockedIps": 0,
+  "feedLastUpdate": "2026-12-20T22:28:59.000Z",
+  "pendingState": "unblocked",
+  "pendingCount": 1
 }
